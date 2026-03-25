@@ -1,0 +1,20 @@
+# Ignore this local WordPress install by default.
+*
+
+# Track repository metadata and the custom block theme.
+!.gitignore
+!wp-content/
+wp-content/*
+!wp-content/themes/
+wp-content/themes/*
+!wp-content/themes/orientalradio-block/
+!wp-content/themes/orientalradio-block/**
+
+# Local-only files and generated artifacts.
+_audit/
+*.sql
+*.zip
+wp-config.php
+wp-config-old.php
+wp-content/cache/
+wp-content/uploads/

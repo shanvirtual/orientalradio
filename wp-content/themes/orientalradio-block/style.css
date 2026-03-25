@@ -1,0 +1,25 @@
+/*
+Theme Name: Oriental Radio Block
+Theme URI: https://orientalradio.test
+Author: Codex
+Author URI: https://orientalradio.test
+Description: Standalone block theme for Oriental Radio that preserves the site's current production layout while using block templates and theme.json architecture.
+Requires at least: 6.7
+Tested up to: 6.9
+Requires PHP: 8.1
+Version: 0.2.5
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: orientalradio-block
+Tags: full-site-editing, block-patterns, translation-ready
+*/
+
+:root {
+	color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}

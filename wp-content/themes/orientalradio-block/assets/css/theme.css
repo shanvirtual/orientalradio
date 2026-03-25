@@ -1,0 +1,729 @@
+html {
+	scroll-behavior: smooth;
+}
+
+:root {
+	--or-floating-extra-offset: 0px;
+	--or-floating-surface: rgba(255, 251, 242, 0.96);
+	--or-floating-surface-strong: rgba(253, 246, 227, 0.98);
+	--or-floating-border: rgba(193, 140, 42, 0.28);
+	--or-floating-accent: #c18c2a;
+	--or-floating-accent-strong: #a77215;
+	--or-floating-shadow: 0 18px 38px rgba(86, 61, 19, 0.16);
+	--or-floating-shadow-strong: 0 14px 28px rgba(86, 61, 19, 0.22);
+}
+
+body {
+	margin: 0;
+}
+
+a:where(:not(.wp-element-button)) {
+	text-decoration: none;
+}
+
+a:where(:not(.wp-element-button)):hover,
+a:where(:not(.wp-element-button)):focus-visible {
+	text-decoration: none;
+}
+
+.wp-site-blocks > * {
+	margin-block-start: 0 !important;
+}
+
+.wp-site-blocks,
+.wp-site-blocks > * {
+	width: 100%;
+}
+
+.or-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+}
+
+.or-icon svg {
+	display: block;
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+#custom-header-elements {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 0;
+	z-index: 99999;
+	display: flex;
+	justify-content: space-between;
+	padding: 15px 20px;
+	box-sizing: border-box;
+}
+
+.header-logo img {
+	height: 40px;
+	width: auto;
+}
+
+.header-right-side {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+
+.search-box-wrapper {
+	position: relative;
+}
+
+.search-icon-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #c18c2a;
+	text-decoration: none;
+}
+
+.search-icon-link i {
+	font-size: 20px;
+	color: #c18c2a;
+	cursor: pointer;
+	margin-top: 5px;
+}
+
+.lang-links {
+	font-size: 14px;
+	white-space: nowrap;
+	margin-top: 2px;
+}
+
+.lang-links a {
+	color: #000;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.search-dropdown {
+	visibility: hidden;
+	opacity: 0;
+	position: absolute;
+	top: 45px;
+	right: -60px;
+	width: 280px;
+	padding: 10px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	transition: all 0.3s ease;
+	background: #fff;
+}
+
+.search-dropdown.is-visible {
+	visibility: visible;
+	opacity: 1;
+}
+
+#my-custom-form .search-input {
+	width: 100%;
+	padding: 8px;
+	margin-bottom: 5px;
+	border: 1px solid #ccc;
+	display: block !important;
+}
+
+#my-custom-form .search-btn {
+	width: 100%;
+	background: #d65050;
+	color: #fff;
+	border: none;
+	padding: 8px;
+	cursor: pointer;
+	display: block !important;
+}
+
+#custom-header-elements .gsc-search-box,
+#custom-header-elements .gsc-control-cse,
+#custom-header-elements .gsc-input-box,
+#custom-header-elements table.gsc-search-box {
+	display: none !important;
+	visibility: hidden !important;
+	height: 0 !important;
+	width: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: none !important;
+}
+
+#custom-header-elements .search-form:not(#my-custom-form) {
+	display: none !important;
+}
+
+.fp-content-area,
+.content-area {
+	width: 100%;
+}
+
+.home .fp-content-area .row.rowSpace {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 12px;
+	max-width: 960px;
+	margin: 0 auto 14px;
+}
+
+.home .fp-content-area .row.rowSpace:last-of-type {
+	margin-bottom: 0;
+}
+
+.home .fp-content-area .row.rowSpace::before,
+.home .fp-content-area .row.rowSpace::after {
+	content: none !important;
+	display: none !important;
+}
+
+.home .fp-content-area .row.rowSpace > [class*="col-"] {
+	float: none !important;
+	box-sizing: border-box !important;
+	flex: 0 0 calc((100% - 24px) / 3) !important;
+	width: calc((100% - 24px) / 3) !important;
+	max-width: calc((100% - 24px) / 3) !important;
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+.home .fp-content-area .row.rowSpace p {
+	margin: 0 !important;
+}
+
+.home .fp-content-area .row.rowSpace a {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	width: 100%;
+	gap: 10px;
+	font-size: 18px;
+	text-align: center;
+	line-height: 1.35;
+	text-decoration: none !important;
+}
+
+.home .fp-content-area .row.rowSpace a br,
+.fp-content-area .rowSpace a br,
+.fp-content-area .homeTop a br {
+	display: none;
+}
+
+.fp-content-area .row.rowSpace a,
+.fp-content-area .rowSpace a,
+.fp-content-area .homeTop a {
+	color: #c18c2a !important;
+	text-decoration: none !important;
+}
+
+.fp-content-area .row.rowSpace a:hover,
+.fp-content-area .rowSpace a:hover,
+.fp-content-area .homeTop a:hover {
+	color: #c18c2a !important;
+	text-decoration: none !important;
+}
+
+.fp-content-area .row.rowSpace a i,
+.fp-content-area .rowSpace a i,
+.fp-content-area .homeTop a i {
+	color: #c18c2a !important;
+	font-size: 2.1em;
+	line-height: 1;
+}
+
+.fp-content-area .row.rowSpace a:hover i,
+.fp-content-area .rowSpace a:hover i,
+.fp-content-area .homeTop a:hover i {
+	color: #c18c2a !important;
+}
+
+.spiritual-page-wrapper {
+	background-color: #fdfbf7;
+	min-height: 100vh;
+	padding: 60px 0;
+}
+
+.spiritual-page-container {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.spiritual-single-wrapper {
+	min-height: 100vh;
+	padding: 60px 0;
+	width: 100%;
+}
+
+.spiritual-single-container {
+	max-width: 100%;
+	margin: 0 auto;
+	padding: 0 5%;
+}
+
+.spiritual-single-card {
+	background: #fff;
+	padding: 40px 42px;
+	border-radius: 12px;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+	border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.spiritual-post-header {
+	text-align: center;
+	margin-bottom: 30px;
+}
+
+.spiritual-post-title {
+	font-family: "Playfair Display", serif;
+	font-size: clamp(2rem, 1.75rem + 1vw, 2.625rem);
+	color: #d4a017;
+	margin: 0 0 10px;
+	line-height: 1.2;
+}
+
+.spiritual-meta-row {
+	color: #666;
+	font-style: italic;
+}
+
+.spiritual-post-content > *:first-child {
+	margin-top: 0;
+}
+
+.spiritual-post-content img {
+	max-width: 100%;
+	height: auto;
+}
+
+.or-entry-thumb {
+	margin-bottom: 30px;
+}
+
+.or-entry-thumb img {
+	display: block;
+	margin: 0 auto;
+	max-width: 100%;
+	height: auto;
+}
+
+.spiritual-post-footer {
+	margin-top: 35px;
+}
+
+.spiritual-back-btn-wrapper {
+	text-align: center;
+}
+
+.btn-spiritual-back {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 24px;
+	border-radius: 999px;
+	border: 1px solid #d4a017;
+	color: #d4a017;
+	background: #fff;
+	text-decoration: none !important;
+	font-weight: 600;
+	transition: all 0.25s ease;
+}
+
+.btn-spiritual-back:hover {
+	background: #d4a017;
+	color: #fff;
+}
+
+.or-entry-footer {
+	text-align: center;
+	margin-top: 30px;
+	border-top: 1px solid #f9f9f9;
+	padding-top: 20px;
+}
+
+.or-edit-link {
+	font-family: sans-serif;
+	font-size: 12px;
+	color: #ccc;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+}
+
+.spiritual-single-navigation {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-top: 60px;
+	padding-top: 40px;
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+	gap: 20px;
+}
+
+.nav-box {
+	width: 48%;
+	max-width: 48%;
+}
+
+.nav-box.nav-next {
+	text-align: right;
+}
+
+.spiritual-single-navigation a {
+	text-decoration: none !important;
+	display: block;
+	transition: all 0.3s ease;
+}
+
+.nav-label {
+	display: block;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: #999;
+	margin-bottom: 5px;
+	font-family: sans-serif;
+}
+
+.nav-title {
+	display: block;
+	font-family: "Playfair Display", serif;
+	font-size: 18px;
+	font-weight: 700;
+	color: #000;
+	line-height: 1.3;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.spiritual-single-navigation a:hover .nav-title {
+	color: #d4a017;
+}
+
+.spiritual-archive-wrapper {
+	padding: 10px 0 !important;
+	min-height: 80vh;
+}
+
+.spiritual-container {
+	max-width: 1000px !important;
+	margin: 0 auto !important;
+	padding: 0 20px !important;
+}
+
+.spiritual-card {
+	margin-bottom: 10px !important;
+	display: flex;
+	align-items: center;
+	background: #fff;
+	padding: 25px 30px;
+	border-radius: 12px;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+	border: 1px solid #fff;
+	transition: all 0.4s ease;
+}
+
+.spiritual-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.spiritual-header {
+	text-align: center;
+	margin-bottom: 30px !important;
+}
+
+.spiritual-header h1 {
+	font-family: "Playfair Display", serif;
+	font-size: clamp(2rem, 1.65rem + 1.4vw, 2.625rem);
+	color: #d4a017;
+	margin-bottom: 10px;
+}
+
+.spiritual-pagination {
+	text-align: center;
+	margin-top: 40px;
+	padding-bottom: 20px;
+}
+
+.or-empty-state {
+	text-align: center;
+}
+
+.site-footer {
+	padding: 18px 0;
+}
+
+.site-info {
+	line-height: 18px;
+}
+
+.footer-icon-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 30px;
+	text-decoration: none;
+	vertical-align: middle;
+}
+
+.footer-icon-link + .footer-icon-link {
+	margin-left: 5px;
+}
+
+.footer-icon-link--home {
+	color: #c19d59;
+}
+
+.footer-icon-link--facebook {
+	color: #4267b2;
+}
+
+.footer-icon-link--youtube {
+	color: #f00;
+}
+
+.footer-icon-link i {
+	display: block;
+	line-height: 1;
+}
+
+.footer-link:hover {
+	text-decoration: underline !important;
+}
+
+.or-footer-copy {
+	font-size: 12px;
+	margin-top: 10px;
+}
+
+#floating-font-panel {
+	display: none !important;
+}
+
+.or-floating-toolbar {
+	position: fixed;
+	right: clamp(12px, 3vw, 24px);
+	bottom: calc(clamp(18px, 4vw, 28px) + var(--or-floating-extra-offset));
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 10px;
+}
+
+.or-floating-toolbar__group {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 10px;
+	border: 1px solid var(--or-floating-border);
+	border-radius: 22px;
+	background: var(--or-floating-surface);
+	backdrop-filter: blur(12px);
+	box-shadow: var(--or-floating-shadow);
+}
+
+.or-float-tool {
+	width: 48px;
+	min-width: 48px;
+	height: 48px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid rgba(193, 140, 42, 0.2);
+	border-radius: 16px;
+	background: linear-gradient(180deg, #fffdf7 0%, #f8eed6 100%);
+	color: var(--or-floating-accent-strong);
+	font-family: "sofia-pro", "Raleway", sans-serif;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1;
+	text-decoration: none !important;
+	box-shadow: 0 10px 18px rgba(86, 61, 19, 0.12);
+	transition:
+		transform 0.2s ease,
+		box-shadow 0.2s ease,
+		background-color 0.2s ease,
+		color 0.2s ease,
+		opacity 0.2s ease;
+	cursor: pointer;
+}
+
+.or-float-tool:hover,
+.or-float-tool:focus-visible {
+	transform: translateY(-2px);
+	box-shadow: var(--or-floating-shadow-strong);
+	outline: none;
+}
+
+.or-float-tool__label {
+	letter-spacing: 0.02em;
+}
+
+.or-float-tool[disabled] {
+	opacity: 0.45;
+	cursor: not-allowed;
+	box-shadow: none;
+	transform: none;
+}
+
+.or-float-tool--reset .or-float-tool__label {
+	font-size: 0.95rem;
+}
+
+.or-floating-toolbar .go-top {
+	position: static !important;
+	right: auto !important;
+	left: auto !important;
+	bottom: auto !important;
+	display: inline-flex;
+	padding: 0;
+	opacity: 1 !important;
+	visibility: visible !important;
+	background: linear-gradient(135deg, var(--or-floating-accent) 0%, var(--or-floating-accent-strong) 100%);
+	color: #fff;
+	border-color: rgba(167, 114, 21, 0.55);
+}
+
+.or-floating-toolbar .go-top .or-icon {
+	font-size: 16px;
+}
+
+.or-floating-toolbar .go-top:hover,
+.or-floating-toolbar .go-top:focus-visible {
+	color: #fff;
+}
+
+.or-floating-toolbar .go-top:not(.show) {
+	opacity: 0.52 !important;
+}
+
+body {
+	--or-reading-scale: 1;
+	--or-reading-line-height: 1.75;
+}
+
+body.float-fs-1 {
+	--or-reading-scale: 1.08;
+	--or-reading-line-height: 1.8;
+}
+
+body.float-fs-2 {
+	--or-reading-scale: 1.16;
+	--or-reading-line-height: 1.86;
+}
+
+body.float-fs-3 {
+	--or-reading-scale: 1.24;
+	--or-reading-line-height: 1.92;
+}
+
+body[class*="float-fs-"] .entry-content :where(p, li, span, td, th, blockquote, label),
+body[class*="float-fs-"] .spiritual-post-content :where(p, li, span, td, th, blockquote, label),
+body[class*="float-fs-"] .fp-content-area :where(p, li, span),
+body[class*="float-fs-"] .content-area :where(p, li, span),
+body[class*="float-fs-"] .taxonomy-description,
+body[class*="float-fs-"] .or-empty-state {
+	font-size: calc(1em * var(--or-reading-scale)) !important;
+	line-height: var(--or-reading-line-height) !important;
+}
+
+body.float-fs-1 .spiritual-card .entry-title,
+body.float-fs-1 .spiritual-card .entry-title a {
+	font-size: 21px !important;
+}
+
+body.float-fs-2 .spiritual-card .entry-title,
+body.float-fs-2 .spiritual-card .entry-title a {
+	font-size: 23px !important;
+}
+
+body.float-fs-3 .spiritual-card .entry-title,
+body.float-fs-3 .spiritual-card .entry-title a {
+	font-size: 25px !important;
+}
+
+@media (max-width: 768px) {
+	#custom-header-elements {
+		padding: 10px 15px;
+	}
+
+	.header-logo img {
+		height: 30px;
+	}
+
+	.search-dropdown {
+		right: -80px;
+		width: 260px;
+	}
+
+	.spiritual-single-wrapper {
+		padding: 20px 0 !important;
+	}
+
+	.spiritual-single-container {
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+		width: 100% !important;
+	}
+
+	.spiritual-single-container p {
+		font-size: 19px !important;
+		line-height: 1.6 !important;
+	}
+
+	.nav-box {
+		width: 100%;
+		max-width: 100%;
+		text-align: center;
+		margin-bottom: 20px;
+	}
+
+	.nav-box.nav-next {
+		text-align: center;
+	}
+
+	.spiritual-single-card {
+		padding: 28px 18px;
+		border-radius: 0;
+	}
+
+	.spiritual-page-wrapper,
+	.spiritual-archive-wrapper {
+		padding-top: 20px !important;
+	}
+
+	.or-floating-toolbar {
+		right: 10px;
+		bottom: calc(14px + var(--or-floating-extra-offset));
+		gap: 8px;
+	}
+
+	.or-floating-toolbar__group {
+		padding: 8px;
+		gap: 8px;
+		border-radius: 18px;
+	}
+
+	.or-float-tool {
+		width: 42px;
+		min-width: 42px;
+		height: 42px;
+		border-radius: 14px;
+		font-size: 14px;
+	}
+
+	.or-floating-toolbar .go-top .or-icon {
+		font-size: 15px;
+	}
+	}
